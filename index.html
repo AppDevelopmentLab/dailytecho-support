@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Techo Support</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 680px; margin: 0 auto; padding: 32px 24px; color: #1c1c1e; background: #fff; }
+    h1 { font-size: 28px; font-weight: 700; margin-bottom: 4px; }
+    .meta { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; align-items: center; }
+    .badge { background: #f2f2f7; border-radius: 8px; padding: 4px 12px; font-size: 13px; color: #3a3a3c; }
+    .lang-switch { margin-left: auto; display: flex; gap: 6px; }
+    .lang-btn { background: none; border: 1px solid #c7c7cc; border-radius: 6px; padding: 3px 10px; font-size: 13px; cursor: pointer; color: #3a3a3c; }
+    .lang-btn.active { background: #007aff; color: #fff; border-color: #007aff; }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+    h2 { font-size: 18px; font-weight: 600; margin-top: 32px; margin-bottom: 10px; color: #1c1c1e; }
+    p, li { font-size: 16px; line-height: 1.65; color: #3a3a3c; }
+    a { color: #007aff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .qa-section { border-top: 1px solid #e5e5ea; margin-top: 12px; padding-top: 20px; }
+    .contact-box { background: #f2f2f7; border-radius: 12px; padding: 20px 24px; margin-top: 36px; }
+    .contact-box p { margin-top: 6px; }
+    footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid #e5e5ea; font-size: 13px; color: #8e8e93; }
+  </style>
+</head>
+<body>
+  <h1>Daily Techo</h1>
+  <div class="meta">
+    <span class="badge">Version 1.0</span>
+    <span class="badge">iOS 17+</span>
+    <div class="lang-switch">
+      <button class="lang-btn active" onclick="switchLang('ja')">日本語</button>
+      <button class="lang-btn" onclick="switchLang('en')">English</button>
+    </div>
+  </div>
+
+  <!-- 日本語 -->
+  <div class="lang-section active" id="lang-ja">
+    <h2>よくある質問</h2>
+      <div class="qa-section">
+    <h2>Q. Proを購入したのに30日より前のページが見られません</h2>
+    <p>「設定」→「購入を復元」をタップしてください。同じ Apple ID でサインインした状態でお試しください。</p>
+  </div>
+  <div class="qa-section">
+    <h2>Q. 写真はどうやって追加しますか？</h2>
+    <p>日記ページの下部にある「写真を追加」ボタンをタップし、フォトライブラリから選択してください。</p>
+  </div>
+  <div class="qa-section">
+    <h2>Q. 背景のグリッドスタイルを変えたい</h2>
+    <p>各日記ページの右上にある「方眼・ドット・罫線・無地」ボタンで切り替えることができます。</p>
+  </div>
+  <div class="qa-section">
+    <h2>Q. データはどこに保存されますか？</h2>
+    <p>データはお使いのデバイス内にのみ保存されます。外部サーバーへの送信は一切ありません。</p>
+  </div>
+
+    <div class="contact-box">
+      <strong>お問い合わせ</strong>
+      <p>ご不明な点はお気軽にどうぞ。 <a href="mailto:support@appdevlab.com">support@appdevlab.com</a></p>
+    </div>
+  </div>
+
+  <!-- English -->
+  <div class="lang-section" id="lang-en">
+    <h2>FAQ</h2>
+      <div class="qa-section">
+    <h2>Q. I purchased Pro but can't see pages older than 30 days</h2>
+    <p>Please go to Settings → Restore Purchases and tap it while signed in with the same Apple ID.</p>
+  </div>
+  <div class="qa-section">
+    <h2>Q. How do I add a photo to my diary?</h2>
+    <p>Tap the 'Add Photo' button at the bottom of any diary page and select from your photo library.</p>
+  </div>
+  <div class="qa-section">
+    <h2>Q. How do I change the background style?</h2>
+    <p>Use the grid style buttons (grid/dot/lined/plain) in the top-right area of each diary page.</p>
+  </div>
+  <div class="qa-section">
+    <h2>Q. Where is my data stored?</h2>
+    <p>All data is stored locally on your device only. Nothing is sent to external servers.</p>
+  </div>
+
+    <div class="contact-box">
+      <strong>Contact Us</strong>
+      <p>Feel free to reach out with any questions. <a href="mailto:support@appdevlab.com">support@appdevlab.com</a></p>
+    </div>
+  </div>
+
+  <footer>© 2026 AppDevLab. All rights reserved.</footer>
+
+  <script>
+    // ブラウザ言語で自動切り替え
+    (function() {
+      var lang = (navigator.language || 'ja').startsWith('ja') ? 'ja' : 'en';
+      switchLang(lang);
+    })();
+    function switchLang(lang) {
+      document.querySelectorAll('.lang-section').forEach(function(el) {
+        el.classList.toggle('active', el.id === 'lang-' + lang);
+      });
+      document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        btn.classList.toggle('active', btn.textContent.trim() === (lang === 'ja' ? '日本語' : 'English'));
+      });
+    }
+  </script>
+</body>
+</html>
